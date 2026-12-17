@@ -29,7 +29,7 @@ export const SITE_CONFIG = {
     return `https://maps.google.com/maps?q=${encodeURIComponent(this.mapsQuery)}&t=&z=16&ie=UTF8&iwloc=&output=embed`;
   },
   siteUrl: (
-    process.env.NEXT_PUBLIC_SITE_URL || "https://mukeshwatch.in"
+    process.env.NEXT_PUBLIC_SITE_URL || "https://www.mukeshwatch.in"
   ).replace(/\/+$/, ""),
 } as const;
 
