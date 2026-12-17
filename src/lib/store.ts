@@ -2,8 +2,13 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import crypto from "node:crypto";
 
-const DATA_DIR = path.join(process.cwd(), "data");
-const UPLOADS_DIR = path.join(process.cwd(), "public", "uploads");
+const IS_VERCEL = Boolean(process.env.VERCEL);
+const DATA_DIR = IS_VERCEL
+  ? path.join("/tmp", "mukesh-watch-data")
+  : path.join(process.cwd(), "data");
+const UPLOADS_DIR = IS_VERCEL
+  ? path.join("/tmp", "mukesh-watch-uploads")
+  : path.join(process.cwd(), "public", "uploads");
 
 export interface RestorationProject {
   id: string;
@@ -59,14 +64,19 @@ async function ensureDir(dir: string) {
 }
 
 async function readJsonFile<T>(filename: string, fallback: T): Promise<T> {
-  await ensureDir(DATA_DIR);
-  const filePath = path.join(DATA_DIR, filename);
-  try {
-    const raw = await fs.readFile(filePath, "utf8");
-    return JSON.parse(raw) as T;
-  } catch {
-    return fallback;
+  const candidates = [
+    path.join(DATA_DIR, filename),
+    path.join(process.cwd(), "data", filename),
+  ];
+  for (const filePath of candidates) {
+    try {
+      const raw = await fs.readFile(filePath, "utf8");
+      return JSON.parse(raw) as T;
+    } catch {
+      // Try next location or return fallback
+    }
   }
+  return fallback;
 }
 
 async function writeJsonFile<T>(filename: string, data: T): Promise<void> {
