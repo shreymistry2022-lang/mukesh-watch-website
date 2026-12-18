@@ -4,12 +4,14 @@ import { useCallback, useEffect, useState } from "react";
 import {
   Eye,
   EyeOff,
+  ExternalLink,
   LogOut,
   Pencil,
   Plus,
   Trash2,
   CheckCircle2,
 } from "lucide-react";
+import { FOOTER_LINKS } from "@/lib/site-config";
 import type {
   ContactEnquiry,
   RestorationProject,
@@ -322,6 +324,27 @@ export function AdminDashboard({
           <span>{notice}</span>
         </div>
       )}
+
+      {/* Quick Links to View All Website Pages While Signed In */}
+      <div className="mt-5 rounded-2xl border border-[#E5E7EB] bg-white p-4">
+        <p className="text-[11px] font-semibold tracking-[0.18em] text-[#6B7280] uppercase">
+          View Website Pages (Opens in New Tab — Keeps Admin Signed In)
+        </p>
+        <div className="mt-2.5 flex flex-wrap gap-2">
+          {FOOTER_LINKS.map((page) => (
+            <a
+              key={page.href}
+              href={page.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 rounded-full border border-[#E5E7EB] bg-[#F5F6F8] px-3 py-1.5 text-xs font-medium text-[#0F1012] transition-colors hover:border-[#0F1012] hover:bg-white"
+            >
+              <span>{page.label}</span>
+              <ExternalLink className="h-3 w-3 text-[#6B7280]" aria-hidden="true" />
+            </a>
+          ))}
+        </div>
+      </div>
 
       {/* Tabs */}
       <div className="mt-6 flex flex-wrap gap-2 border-b border-[#E8E5DE]">
